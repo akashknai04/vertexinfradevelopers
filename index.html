@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic Page Needs -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vertex Infratech | Construction & Electrical Contracting Services</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Vertex Infratech (Est. 2022) is a premium multi-sector construction and electrical contracting company. Delivering residential, commercial, and electrical infrastructure solutions under one roof.">
+  <meta name="keywords" content="Vertex Infratech, construction company, electrical contracting, civil construction, electrical licensing, DG installation, high-rise electrical, villa construction, commercial builders, Bangalore, Karnataka">
+  <meta name="author" content="Vertex Infratech">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Vertex Infratech | Civil & Electrical Infrastructure Under One Roof">
+  <meta property="og:description" content="Vertex Infratech delivers residential, commercial, and complete electrical contracting services as a single, unified team. Established in 2022.">
+  <meta property="og:image" content="assets/images/logo-symbol.svg">
+
+  <!-- Leaflet Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+  <!-- Local Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo-symbol.svg">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       FLOATING CALL & WHATSAPP CTAs
+       ========================================================================== -->
+  <div class="floating-actions">
+    <a href="https://wa.me/919108477407" class="float-btn float-whatsapp" target="_blank" aria-label="Chat with us on WhatsApp" id="whatsappCta">
+      <i data-lucide="message-square"></i>
+    </a>
+    <a href="tel:9108477407" class="float-btn float-call" aria-label="Call Vertex Infratech" id="callCta">
+      <i data-lucide="phone"></i>
+    </a>
+  </div>
+
+  <!-- Overlay for Mobile Menu -->
+  <div class="overlay" id="navOverlay"></div>
+
+  <!-- ==========================================================================
+       sticky HEADER / NAVIGATION BAR
+       ========================================================================== -->
+  <header class="header" id="mainHeader">
+    <div class="container nav-container">
+      <a href="#home" class="logo-link" id="headerLogo">
+        <img src="assets/images/logo-full.svg" alt="Vertex Infratech Logo" width="220" height="47">
+      </a>
+      
+      <!-- Desktop Nav -->
+      <nav class="nav-menu" id="desktopNav">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#portfolio" class="nav-link">Portfolio</a>
+        <a href="#why-vertex" class="nav-link">Why Vertex</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-right">
+        <a href="tel:9108477407" class="phone-link" id="navPhone">
+          <i data-lucide="phone-call"></i>
+          <span>9108477407</span>
+        </a>
+        <div class="social-links">
+          <a href="#" class="social-icon" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+          <a href="#" class="social-icon" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+          <a href="#" class="social-icon" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+        </div>
+        <a href="#contact" class="btn btn-primary" id="getQuoteBtn">Get a Quote</a>
+      </div>
+
+      <!-- Hamburger toggle for mobile -->
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-header">
+      <img src="assets/images/logo-full.svg" alt="Vertex Infratech Logo" class="mobile-nav-logo" width="160">
+      <button class="mobile-nav-close" id="mobileClose" aria-label="Close navigation menu">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <nav class="mobile-nav-menu">
+      <a href="#home" class="mobile-nav-link">Home</a>
+      <a href="#about" class="mobile-nav-link">About</a>
+      <a href="#services" class="mobile-nav-link">Services</a>
+      <a href="#portfolio" class="mobile-nav-link">Portfolio</a>
+      <a href="#why-vertex" class="mobile-nav-link">Why Vertex</a>
+      <a href="#contact" class="mobile-nav-link">Contact</a>
+    </nav>
+  </div>
+
+  <!-- ==========================================================================
+       HERO SECTION
+       ========================================================================== -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-tagline-pill">
+          <span class="hero-tagline-text">BUILT ON TRUST. ENGINEERED FOR EXCELLENCE.</span>
+        </div>
+        <h1 class="hero-title" id="heroTitle">
+          VERTEX<br><span>INFRATECH</span>
+        </h1>
+        <p class="hero-description" id="heroDesc">
+          Construction & Electrical Infrastructure — Under One Roof, Since 2022. We eliminate the coordination gaps by executing civil engineering and complete electrical setups with one unified, premium team.
+        </p>
+        <div class="hero-ctas">
+          <a href="#services" class="btn btn-primary" id="heroCtaServices">Explore Our Services</a>
+          <a href="#contact" class="btn btn-outline" id="heroCtaContact">Contact Us</a>
+        </div>
+      </div>
+      <div class="hero-visual" id="heroVisualContainer">
+        <!-- Interactive 3D Canvas -->
+        <canvas class="hero-3d-canvas" id="heroCanvas"></canvas>
+      </div>
+    </div>
+    
+    <div class="hero-scroll-indicator">
+      <span>Scroll Down</span>
+      <i data-lucide="chevron-down" class="hero-scroll-chevron"></i>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       "ONE ROOF" HIGHLIGHT SECTION
+       ========================================================================== -->
+  <section class="one-roof section-padding diagonal-bottom" id="one-roof">
+    <div class="container one-roof-grid">
+      <div class="one-roof-content animate-on-scroll">
+        <div class="section-label">One Roof Integration</div>
+        <h2 class="section-title">Construction & Electrical<br>One Team. Zero Hassle.</h2>
+        <p class="section-subtitle" style="margin-bottom: 24px;">
+          Most clients struggle managing separate civil and electrical contractors. Vertex eliminates that division entirely.
+        </p>
+        <p style="color: var(--text-grey); margin-bottom: 30px;">
+          We deliver complete structural civil construction paired seamlessly with advanced electrical engineering (infrastructure wiring, DG setup, electrical approvals, layout electrification, high-rise grids) as a single service. This ensures faster timelines, reduced costs, and total single-point accountability.
+        </p>
+        
+        <div class="one-roof-points">
+          <div class="one-roof-point">
+            <div class="one-roof-point-icon"><i data-lucide="user-check"></i></div>
+            <div class="one-roof-point-text">
+              <h4>Single Contact Point</h4>
+              <p>No phone tag between civil and electrical teams.</p>
+            </div>
+          </div>
+          <div class="one-roof-point">
+            <div class="one-roof-point-icon"><i data-lucide="zap"></i></div>
+            <div class="one-roof-point-text">
+              <h4>Faster Project Timelines</h4>
+              <p>Overlapping scheduling speeds up handovers.</p>
+            </div>
+          </div>
+          <div class="one-roof-point">
+            <div class="one-roof-point-icon"><i data-lucide="shuffle"></i></div>
+            <div class="one-roof-point-text">
+              <h4>Seamless Coordination</h4>
+              <p>Conduits and cabling are planned into the structure from day one.</p>
+            </div>
+          </div>
+          <div class="one-roof-point">
+            <div class="one-roof-point-icon"><i data-lucide="shield-check"></i></div>
+            <div class="one-roof-point-text">
+              <h4>One Team Accountability</h4>
+              <p>Zero finger-pointing; we own the entire structural and electrical build.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="one-roof-visual" id="oneRoofVisualContainer">
+        <!-- Interactive Split Scene WebGL Canvas -->
+        <canvas class="one-roof-canvas" id="oneRoofCanvas"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       ABOUT VERTEX SECTION
+       ========================================================================== -->
+  <section class="about section-padding" id="about">
+    <div class="container about-grid">
+      <div class="about-text animate-on-scroll">
+        <div class="section-label">Who We Are</div>
+        <h2 class="section-title">About Vertex</h2>
+        <p>
+          Vertex is a multi-sector construction and electrical contracting company established in 2022, delivering reliable, innovative, and high-quality infrastructure solutions. We specialize in residential, commercial, and electrical project execution with a strong commitment to quality, safety, precision, and customer satisfaction.
+        </p>
+        <p>
+          Vertex provides complete end-to-end solutions in construction, electrical contracting, approvals, licensing, layout development, DG installations, and high-rise building electrical systems. With experienced professionals and modern project management practices, we focus on delivering durable, efficient, and future-ready infrastructure projects.
+        </p>
+        <a href="#contact" class="btn btn-primary" style="margin-top: 15px;">Work with Vertex</a>
+      </div>
+      <div class="about-visual animate-on-scroll">
+        <div class="about-emblem-container">
+          <!-- Glossy floating 3D logo symbol SVG -->
+          <img src="assets/images/logo-symbol.svg" alt="Vertex 3D Symbol" class="about-emblem-svg" width="300" height="300">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       "HOW WE WORK" PROCESS SECTION
+       ========================================================================== -->
+  <section class="process section-padding diagonal-top diagonal-bottom" id="process">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <div class="section-label">Execution Strategy</div>
+        <h2 class="section-title">How Vertex Works</h2>
+        <p class="section-subtitle">Our comprehensive 5-step blueprint that keeps civil engineering and electrical layouts in perfect alignment.</p>
+      </div>
+      
+      <div class="process-grid stagger-grid">
+        <!-- Step 1 -->
+        <div class="process-card glass-card">
+          <div class="process-step">01</div>
+          <div class="process-icon-wrap"><i data-lucide="clipboard-list"></i></div>
+          <h3>Consultation &amp; Planning</h3>
+          <p>Comprehensive site assessments and project requirements mapping matching client targets.</p>
+        </div>
+        <!-- Step 2 -->
+        <div class="process-card glass-card">
+          <div class="process-step">02</div>
+          <div class="process-icon-wrap"><i data-lucide="drafting-compass"></i></div>
+          <h3>Design &amp; Layout</h3>
+          <p>Architectural design rendering aligned concurrently with complex electrical grid schema planning.</p>
+        </div>
+        <!-- Step 3 -->
+        <div class="process-card glass-card">
+          <div class="process-step">03</div>
+          <div class="process-icon-wrap"><i data-lucide="file-check"></i></div>
+          <h3>Approvals &amp; Licensing</h3>
+          <p>Managing government approvals, electrical licensing compliance, and generator setup integrations.</p>
+        </div>
+        <!-- Step 4 -->
+        <div class="process-card glass-card">
+          <div class="process-step">04</div>
+          <div class="process-icon-wrap"><i data-lucide="hammer"></i></div>
+          <h3>Construction &amp; Execution</h3>
+          <p>On-site execution with parallel civil and electrical crews working in synchronized coordination.</p>
+        </div>
+        <!-- Step 5 -->
+        <div class="process-card glass-card">
+          <div class="process-step">05</div>
+          <div class="process-icon-wrap"><i data-lucide="check-circle-2"></i></div>
+          <h3>Quality Check &amp; Handover</h3>
+          <p>Comprehensive safety inspections, load tests, compliance check, and clean project delivery.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SERVICES SECTION
+       ========================================================================== -->
+  <section class="services section-padding" id="services">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <div class="section-label">Services Portfolio</div>
+        <h2 class="section-title">Construction Services</h2>
+        <p class="section-subtitle">Premium structural construction solutions executed to the highest engineering standards.</p>
+      </div>
+
+      <!-- Construction Services Grid (4 items) -->
+      <div class="services-grid-4 stagger-grid" id="constructionServices">
+        <!-- Villa Construction -->
+        <div class="service-card glass-card">
+          <div class="service-img-wrap">
+            <img src="assets/images/villa-service.png" alt="Villa Construction" class="service-img" loading="lazy" width="280" height="200">
+            <div class="service-icon-overlay"><i data-lucide="home"></i></div>
+          </div>
+          <div class="service-body">
+            <h3 class="service-title">Villa Construction</h3>
+            <p class="service-description">Modern and premium villa construction solutions with high-quality materials, innovative designs, and customized planning based on client requirements.</p>
+          </div>
+        </div>
+
+        <!-- Commercial Construction -->
+        <div class="service-card glass-card">
+          <div class="service-img-wrap">
+            <img src="assets/images/commercial-service.png" alt="Commercial Construction" class="service-img" loading="lazy" width="280" height="200">
+            <div class="service-icon-overlay"><i data-lucide="building"></i></div>
+          </div>
+          <div class="service-body">
+            <h3 class="service-title">Commercial Construction</h3>
+            <p class="service-description">Complete commercial building construction services including offices, retail spaces, business complexes, and industrial structures with professional project execution.</p>
+          </div>
+        </div>
+
+        <!-- Flat Construction -->
+        <div class="service-card glass-card">
+          <div class="service-img-wrap">
+            <img src="assets/images/flat-service.png" alt="Flat Construction" class="service-img" loading="lazy" width="280" height="200">
+            <div class="service-icon-overlay"><i data-lucide="layers"></i></div>
+          </div>
+          <div class="service-body">
+            <h3 class="service-title">Flat Construction</h3>
+            <p class="service-description">Residential apartment and flat construction with efficient planning, structural quality, safety standards, and modern architectural execution.</p>
+          </div>
+        </div>
+
+        <!-- Renovation Works -->
+        <div class="service-card glass-card">
+          <div class="service-img-wrap">
+            <img src="assets/images/renovation-service.png" alt="Renovation Works" class="service-img" loading="lazy" width="280" height="200">
+            <div class="service-icon-overlay"><i data-lucide="rotate-ccw"></i></div>
+          </div>
+          <div class="service-body">
+            <h3 class="service-title">Renovation Works</h3>
+            <p class="service-description">Building renovation, remodeling, interior modifications, structural upgrades, and restoration services for residential and commercial properties.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Electrical Contracting Services intro -->
+      <div class="section-header animate-on-scroll" style="margin-top: 80px;">
+        <h2 class="section-title">Electrical Infrastructure Solutions</h2>
+        <p class="service-intro-text">
+          Vertex also operates as a professional electrical contracting and infrastructure solutions provider. We deliver end-to-end power layout plans, licensing, and installation services.
+        </p>
+      </div>
+
+      <!-- Electrical Services Grid (6 items) -->
+      <div class="services-grid-6 stagger-grid" id="electricalServices">
+        <!-- Contracting -->
+        <div class="service-card glass-card">
+          <div class="service-body" style="padding-top: 30px;">
+            <div class="why-icon-wrap" style="margin: 0 0 20px 0;"><i data-lucide="zap"></i></div>
+            <h3 class="service-title">Electrical Contracting</h3>
+            <p class="service-description">Complete electrical installation and maintenance services for residential, commercial, industrial, and high-rise projects.</p>
+          </div>
+        </div>
+        
+        <!-- Licensing -->
+        <div class="service-card glass-card">
+          <div class="service-body" style="padding-top: 30px;">
+            <div class="why-icon-wrap" style="margin: 0 0 20px 0;"><i data-lucide="file-signature"></i></div>
+            <h3 class="service-title">Electrical Licensing Works</h3>
+            <p class="service-description">Support and execution for electrical licensing processes and approvals according to required standards and regulations.</p>
+          </div>
+        </div>
+
+        <!-- DG Installation -->
+        <div class="service-card glass-card">
+          <div class="service-body" style="padding-top: 30px;">
+            <div class="why-icon-wrap" style="margin: 0 0 20px 0;"><i data-lucide="cpu"></i></div>
+            <h3 class="service-title">DG Installation &amp; Approvals</h3>
+            <p class="service-description">Diesel Generator installation support, approvals, setup coordination, and electrical integration services.</p>
+          </div>
+        </div>
+
+        <!-- Layout Electrical -->
+        <div class="service-card glass-card">
+          <div class="service-body" style="padding-top: 30px;">
+            <div class="why-icon-wrap" style="margin: 0 0 20px 0;"><i data-lucide="map-pin"></i></div>
+            <h3 class="service-title">Layout Electrical Works</h3>
+            <p class="service-description">Electrical infrastructure development for layouts and residential projects including wiring systems, street lighting, and power distribution.</p>
+          </div>
+        </div>
+
+        <!-- High-Rise -->
+        <div class="service-card glass-card">
+          <div class="service-body" style="padding-top: 30px;">
+            <div class="why-icon-wrap" style="margin: 0 0 20px 0;"><i data-lucide="building-2"></i></div>
+            <h3 class="service-title">High-Rise Electrical Solutions</h3>
+            <p class="service-description">Professional electrical planning and execution for high-rise buildings including safety systems, power management, and structured installations.</p>
+          </div>
+        </div>
+
+        <!-- Approvals -->
+        <div class="service-card glass-card">
+          <div class="service-body" style="padding-top: 30px;">
+            <div class="why-icon-wrap" style="margin: 0 0 20px 0;"><i data-lucide="shield-alert"></i></div>
+            <h3 class="service-title">Electrical Approval Services</h3>
+            <p class="service-description">Technical documentation, approval coordination, inspection support, and compliance assistance for electrical projects.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       STATS SECTION (Honest Operating Metrics)
+       ========================================================================== -->
+  <section class="stats section-padding diagonal-top diagonal-bottom" id="stats">
+    <div class="container stats-grid">
+      <!-- Stat 1 -->
+      <div class="stat-item">
+        <div class="stat-number" data-target="2022" data-suffix="">2022</div>
+        <div class="stat-label">Operating Since</div>
+      </div>
+      <!-- Stat 2 -->
+      <div class="stat-item">
+        <div class="stat-number" data-target="15" data-suffix="+">15+</div>
+        <div class="stat-label">Completed Builds</div>
+      </div>
+      <!-- Stat 3 -->
+      <div class="stat-item">
+        <div class="stat-number" data-target="30" data-suffix="+">30+</div>
+        <div class="stat-label">Electrical Layouts</div>
+      </div>
+      <!-- Stat 4 -->
+      <div class="stat-item">
+        <div class="stat-number" data-target="98" data-suffix="%">98%</div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+      <!-- Stat 5 -->
+      <div class="stat-item">
+        <div class="stat-number" data-target="10" data-suffix="">10</div>
+        <div class="stat-label">Specialist Services</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       PORTFOLIO / "OUR WORK" GALLERY SECTION
+       ========================================================================== -->
+  <section class="portfolio section-padding" id="portfolio">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <div class="section-label">Finished Projects</div>
+        <h2 class="section-title">Our Work</h2>
+        <p class="section-subtitle">A glimpse of projects delivered across construction and electrical infrastructure.</p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="portfolio-filter animate-on-scroll" id="portfolioFilter">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="villa">Villas</button>
+        <button class="filter-btn" data-filter="commercial">Commercial</button>
+        <button class="filter-btn" data-filter="flat">Flats</button>
+        <button class="filter-btn" data-filter="renovation">Renovations</button>
+        <button class="filter-btn" data-filter="electrical">Electrical Works</button>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="portfolio-grid stagger-grid" id="portfolioGrid">
+        <!-- Villa Project -->
+        <div class="portfolio-card" data-category="villa">
+          <img src="assets/images/villa-portfolio.png" alt="Premium Villa Bangalore" class="portfolio-card-img" loading="lazy">
+          <div class="portfolio-overlay">
+            <span class="portfolio-tag">Villas</span>
+            <h3 class="portfolio-title">Modern Villa</h3>
+            <p class="portfolio-desc">Architectural build with customized layouts — Bangalore</p>
+          </div>
+        </div>
+
+        <!-- Commercial Project -->
+        <div class="portfolio-card" data-category="commercial">
+          <img src="assets/images/commercial-portfolio.png" alt="Commercial Hub Bangalore" class="portfolio-card-img" loading="lazy">
+          <div class="portfolio-overlay">
+            <span class="portfolio-tag">Commercial</span>
+            <h3 class="portfolio-title">Sleek Commercial Complex</h3>
+            <p class="portfolio-desc">Glass facades and corporate office layouts — Bangalore</p>
+          </div>
+        </div>
+
+        <!-- Flat Project -->
+        <div class="portfolio-card" data-category="flat">
+          <img src="assets/images/flat-portfolio.png" alt="Apartment Blocks Bangalore" class="portfolio-card-img" loading="lazy">
+          <div class="portfolio-overlay">
+            <span class="portfolio-tag">Flats</span>
+            <h3 class="portfolio-title">Premium Heights Flat</h3>
+            <p class="portfolio-desc">Multifamily residential structural shell — Bangalore</p>
+          </div>
+        </div>
+
+        <!-- Electrical Project -->
+        <div class="portfolio-card" data-category="electrical">
+          <img src="assets/images/electrical-portfolio.png" alt="Electrical Installations Indiranagar" class="portfolio-card-img" loading="lazy">
+          <div class="portfolio-overlay">
+            <span class="portfolio-tag">Electrical Works</span>
+            <h3 class="portfolio-title">Industrial Substation setup</h3>
+            <p class="portfolio-desc">High-voltage switchgear panels and licensing — Bangalore</p>
+          </div>
+        </div>
+        
+        <!-- Before/After renovation comparison (Slider) -->
+        <div class="renovation-compare-wrap" id="beforeAfterSection">
+          <h3 style="font-family:var(--font-heading); font-size:16px; text-transform:uppercase; margin-bottom:15px; color:var(--white);">
+            <i data-lucide="columns" style="color:var(--accent-orange); vertical-align:middle; margin-right:8px;"></i>
+            Renovation Spotlight: Interactive Before &amp; After Slider
+          </h3>
+          <div class="renovation-slider-container">
+            <!-- Before Image (Base background) -->
+            <div class="renovation-image image-before" style="background-image: url('assets/images/renovation-before.png');">
+              <div class="image-label label-before">Before Renovation</div>
+            </div>
+            <!-- After Image (Grows/shrinks based on width) -->
+            <div class="renovation-image image-after" style="background-image: url('assets/images/renovation-after.png');">
+              <div class="image-label label-after">After Renovation</div>
+            </div>
+            <!-- Slider drag handle -->
+            <div class="slider-handle">
+              <div class="slider-handle-button">
+                <i data-lucide="chevrons-left-right"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-cta-box animate-on-scroll">
+        <p style="color: var(--text-grey); margin-bottom: 20px;">Want to see more of our construction and electrical works portfolio?</p>
+        <a href="#contact" class="btn btn-outline" id="portfolioContactBtn">Request Project Catalog</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       PORTFOLIO LIGHTBOX MODAL
+       ========================================================================== -->
+  <div class="lightbox" id="portfolioLightbox">
+    <span class="lightbox-close"><i data-lucide="x"></i></span>
+    <img src="" alt="Full size project photo" class="lightbox-content">
+  </div>
+
+  <!-- ==========================================================================
+       TESTIMONIALS SECTION
+       ========================================================================== -->
+  <section class="testimonials section-padding diagonal-top diagonal-bottom" id="testimonials">
+    <div class="container">
+      <div class="section-header animate-on-scroll" style="text-align: center; margin: 0 auto 50px;">
+        <div class="section-label">Testimonials</div>
+        <h2 class="section-title">What Our Clients Say</h2>
+        <p class="section-subtitle">Real feedback from clients who experienced our construction and electrical setups.</p>
+      </div>
+
+      <div class="testimonials-slider glass-card animate-on-scroll" id="testimonialSlider">
+        <div class="testimonials-track">
+          <!-- Slide 1 -->
+          <div class="testimonial-card">
+            <div class="testimonial-quote-icon"><i data-lucide="quote"></i></div>
+            <p class="testimonial-text">"Vertex built our villa in Bangalore. Having their electrical team handle the layout, safety systems, and approvals alongside the civil work saved us months of coordinating and thousands in costs. Highly recommend!"</p>
+            <div class="testimonial-stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+            <div class="testimonial-author">Developer — Villa Project, Bangalore</div>
+          </div>
+          <!-- Slide 2 -->
+          <div class="testimonial-card">
+            <div class="testimonial-quote-icon"><i data-lucide="quote"></i></div>
+            <p class="testimonial-text">"We needed a complete commercial building setup, including critical diesel generator integration and electrical licensing. Vertex delivered a robust structure and an immaculate electrical room. Flawless execution."</p>
+            <div class="testimonial-stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+            <div class="testimonial-author">Business Owner — Commercial Hub, Bangalore</div>
+          </div>
+          <!-- Slide 3 -->
+          <div class="testimonial-card">
+            <div class="testimonial-quote-icon"><i data-lucide="quote"></i></div>
+            <p class="testimonial-text">"Our layout electrical work was executed ahead of schedule. Streetlights, distribution panels, cabling — everything is organized. Their compliance department handled the government approvals with zero hassle."</p>
+            <div class="testimonial-stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+            <div class="testimonial-author">Infrastructure Manager — Layout Project, Karnataka</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="testimonials-nav animate-on-scroll">
+        <button class="testimonials-nav-btn prev" aria-label="Previous testimonial"><i data-lucide="arrow-left"></i></button>
+        <button class="testimonials-nav-btn next" aria-label="Next testimonial"><i data-lucide="arrow-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       WHY CHOOSE VERTEX SECTION
+       ========================================================================== -->
+  <section class="why-us section-padding" id="why-vertex">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <div class="section-label">Our Edge</div>
+        <h2 class="section-title">Why Choose Vertex</h2>
+        <p class="section-subtitle">We build to a higher standard, bridging technical expertise and client satisfaction.</p>
+      </div>
+
+      <div class="why-us-grid stagger-grid">
+        <!-- 1 -->
+        <div class="why-card glass-card">
+          <div class="why-icon-wrap"><i data-lucide="users"></i></div>
+          <h3>Experienced Multi-Sector Team</h3>
+          <p style="font-size:13px; color:var(--text-grey);">A skilled force of licensed engineers, masons, and electricians.</p>
+        </div>
+        <!-- 2 -->
+        <div class="why-card glass-card">
+          <div class="why-icon-wrap"><i data-lucide="wrench"></i></div>
+          <h3>Modern Construction Solutions</h3>
+          <p style="font-size:13px; color:var(--text-grey);">Premium materials, advanced framing, and custom layout designs.</p>
+        </div>
+        <!-- 3 -->
+        <div class="why-card glass-card">
+          <div class="why-icon-wrap"><i data-lucide="activity"></i></div>
+          <h3>Professional Electrical Grids</h3>
+          <p style="font-size:13px; color:var(--text-grey);">Neat distribution setups built for high load efficiency.</p>
+        </div>
+        <!-- 4 -->
+        <div class="why-card glass-card">
+          <div class="why-icon-wrap"><i data-lucide="star"></i></div>
+          <h3>High-Quality Work Standards</h3>
+          <p style="font-size:13px; color:var(--text-grey);">Strict quality checks from foundation depth to wiring insulation.</p>
+        </div>
+        <!-- 5 -->
+        <div class="why-card glass-card">
+          <div class="why-icon-wrap"><i data-lucide="clock"></i></div>
+          <h3>Timely Project Delivery</h3>
+          <p style="font-size:13px; color:var(--text-grey);">Concurrent scheduling ensures we handover keys on schedule.</p>
+        </div>
+        <!-- 6 -->
+        <div class="why-card glass-card">
+          <div class="why-icon-wrap"><i data-lucide="help-circle"></i></div>
+          <h3>Reliable Technical Support</h3>
+          <p style="font-size:13px; color:var(--text-grey);">Continuous assistance, maintenance packages, and line checks.</p>
+        </div>
+        <!-- 7 -->
+        <div class="why-card glass-card">
+          <div class="why-icon-wrap"><i data-lucide="shield-check"></i></div>
+          <h3>Safety &amp; Compliance Focus</h3>
+          <p style="font-size:13px; color:var(--text-grey);">Adherence to national codes, safety gear, and regulatory certifications.</p>
+        </div>
+        <!-- 8 -->
+        <div class="why-card glass-card">
+          <div class="why-icon-wrap"><i data-lucide="heart"></i></div>
+          <h3>Customer-Centric Approach</h3>
+          <p style="font-size:13px; color:var(--text-grey);">Regular reports, budget integrity, and open channels.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       CERTIFICATIONS & COMPLIANCE SECTION
+       ========================================================================== -->
+  <section class="compliance section-padding diagonal-top diagonal-bottom" id="compliance">
+    <div class="container">
+      <div class="section-header animate-on-scroll" style="max-width: 800px;">
+        <div class="section-label">Certifications</div>
+        <h2 class="section-title">Certifications &amp; Compliance</h2>
+        <p class="section-subtitle">
+          Vertex follows all required regulatory standards across construction and electrical infrastructure, ensuring every project is safe, legal, and built to last.
+        </p>
+      </div>
+
+      <div class="compliance-grid stagger-grid">
+        <!-- 1 -->
+        <div class="compliance-card glass-card">
+          <div class="compliance-icon"><i data-lucide="file-check-2"></i></div>
+          <h3>Electrical Licensing &amp; Approvals</h3>
+          <p>Execution of all governmental permissions and licensed line wiring compliance.</p>
+        </div>
+        <!-- 2 -->
+        <div class="compliance-card glass-card">
+          <div class="compliance-icon"><i data-lucide="server"></i></div>
+          <h3>DG Installation Compliance</h3>
+          <p>Proper diesel generator load integrations, ventilation safety, and licensing.</p>
+        </div>
+        <!-- 3 -->
+        <div class="compliance-card glass-card">
+          <div class="compliance-icon"><i data-lucide="shield-alert"></i></div>
+          <h3>High-Rise Electrical Standards</h3>
+          <p>Execution of high-voltage conduits, transformer setups, and structural safety grids.</p>
+        </div>
+        <!-- 4 -->
+        <div class="compliance-card glass-card">
+          <div class="compliance-icon"><i data-lucide="construction"></i></div>
+          <h3>Construction Quality &amp; Safety</h3>
+          <p>Rigorous materials assessments, structural load calculations, and fire code adherence.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       VISION & MISSION SECTION
+       ========================================================================== -->
+  <section class="vision-mission section-padding" id="vision-mission">
+    <div class="container vision-mission-grid">
+      <!-- Vision -->
+      <div class="vision-card glass-card animate-on-scroll">
+        <h3><i data-lucide="eye"></i> Our Vision</h3>
+        <p>To become a trusted leader in construction and electrical infrastructure services by delivering innovative, reliable, and sustainable solutions that build stronger communities and long-term client relationships.</p>
+      </div>
+      <!-- Mission -->
+      <div class="vision-card glass-card animate-on-scroll">
+        <h3><i data-lucide="target"></i> Our Mission</h3>
+        <p>To provide high-quality construction and electrical solutions with professionalism, technical excellence, safety standards, and customer satisfaction while continuously improving through innovation and commitment.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       COMPANY INFO STRIP
+       ========================================================================== -->
+  <div class="info-strip">
+    <div class="container info-strip-flex">
+      <div class="info-strip-item">
+        <i data-lucide="history"></i>
+        <span>Operating Since 2022</span>
+      </div>
+      <div class="info-strip-item">
+        <i data-lucide="clock"></i>
+        <span>Monday to Saturday: 9:30 AM – 8:30 PM</span>
+      </div>
+      <div class="info-strip-item">
+        <i data-lucide="thumbs-up"></i>
+        <span>Quality Guaranteed</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       CONTACT & MAP SECTION
+       ========================================================================== -->
+  <section class="contact section-padding" id="contact">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <div class="section-label">Connect</div>
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="section-subtitle">Have a project in mind? Reach out to our construction and electrical crew today.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-details-box animate-on-scroll">
+          <div class="contact-details">
+            <!-- Call -->
+            <div class="contact-info-card">
+              <div class="contact-info-icon"><i data-lucide="phone"></i></div>
+              <div class="contact-info-text">
+                <h4>Call Us</h4>
+                <p><a href="tel:9108477407">9108477407</a></p>
+                <p><a href="tel:9916842426">9916842426</a></p>
+              </div>
+            </div>
+            <!-- Email -->
+            <div class="contact-info-card">
+              <div class="contact-info-icon"><i data-lucide="mail"></i></div>
+              <div class="contact-info-text">
+                <h4>Email Us</h4>
+                <p><a href="mailto:akashknai04@gmail.com">akashknai04@gmail.com</a></p>
+              </div>
+            </div>
+            <!-- Address -->
+            <div class="contact-info-card" style="grid-column: span 2;">
+              <div class="contact-info-icon"><i data-lucide="map-pin"></i></div>
+              <div class="contact-info-text">
+                <h4>Office Location</h4>
+                <p>Vertex, 4G4W+PR7, Vessandra, Karnataka – 560064, India</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Leaflet Dark Map Container -->
+          <div class="map-wrap" style="position: relative;">
+            <div id="map"></div>
+            <!-- Floating Redirect Button -->
+            <a href="https://www.google.com/maps/search/?api=1&query=13.106826,77.546965" target="_blank" class="btn btn-primary" style="position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); z-index: 1000; font-size: 11px; padding: 10px 18px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); display: flex; align-items: center; gap: 6px; white-space: nowrap;">
+              <i data-lucide="map" style="width: 14px; height: 14px;"></i> Get Directions
+            </a>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form-card glass-card animate-on-scroll">
+          <h3 style="font-family:var(--font-heading); text-transform:uppercase; font-size:18px; margin-bottom:24px; color:var(--white);">Send a Message</h3>
+          <form id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="formName" class="form-label">Name *</label>
+              <input type="text" id="formName" class="form-control" placeholder="Your full name" required>
+            </div>
+            
+            <div class="form-group-row">
+              <div class="form-group">
+                <label for="formPhone" class="form-label">Phone *</label>
+                <input type="tel" id="formPhone" class="form-control" placeholder="10-digit mobile" required>
+              </div>
+              <div class="form-group">
+                <label for="formEmail" class="form-label">Email *</label>
+                <input type="email" id="formEmail" class="form-control" placeholder="Your email address" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="formProjectType" class="form-label">Project Type *</label>
+              <select id="formProjectType" class="form-control" required>
+                <option value="" disabled selected>Select service category</option>
+                <option value="Villa">Villa Construction</option>
+                <option value="Commercial">Commercial Construction</option>
+                <option value="Flat">Residential Flat Build</option>
+                <option value="Renovation">Renovation Works</option>
+                <option value="Electrical">Electrical Contracting / licensing</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="formMessage" class="form-label">Message</label>
+              <textarea id="formMessage" class="form-control" placeholder="Provide details about your project needs..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Send Request</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Notification Toast message -->
+  <div class="toast-msg" id="toastMsg">Form submitted successfully!</div>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <!-- Branding column -->
+      <div>
+        <img src="assets/images/logo-full.svg" alt="Vertex Infratech" class="footer-logo" width="200" height="43">
+        <p class="footer-tagline">Built on Trust. Engineered for Excellence.</p>
+        <p style="color: var(--text-grey); font-size:12px; line-height: 1.5;">Vertex Infratech executes multi-sector structural construction and complete electrical infrastructure systems under one roof.</p>
+      </div>
+
+      <!-- Quick links -->
+      <div style="padding-left: 20px;">
+        <h4 class="footer-title">Quick Links</h4>
+        <div class="footer-links">
+          <a href="#home" class="footer-link">Home</a>
+          <a href="#about" class="footer-link">About</a>
+          <a href="#services" class="footer-link">Services</a>
+          <a href="#portfolio" class="footer-link">Portfolio</a>
+          <a href="#why-vertex" class="footer-link">Why Vertex</a>
+          <a href="#contact" class="footer-link">Contact</a>
+        </div>
+      </div>
+
+      <!-- Contact Info -->
+      <div>
+        <h4 class="footer-title">Contact</h4>
+        <div class="footer-info-item">
+          <i data-lucide="phone"></i>
+          <span>9108477407<br>9916842426</span>
+        </div>
+        <div class="footer-info-item">
+          <i data-lucide="mail"></i>
+          <span>akashknai04@gmail.com</span>
+        </div>
+        <div class="footer-info-item">
+          <i data-lucide="map-pin"></i>
+          <span>Vertex, Vessandra,<br>Karnataka – 560064, India</span>
+        </div>
+      </div>
+
+      <!-- Working Hours -->
+      <div>
+        <h4 class="footer-title">Business Hours</h4>
+        <div class="footer-info-item">
+          <i data-lucide="calendar"></i>
+          <span>Monday – Saturday</span>
+        </div>
+        <div class="footer-info-item">
+          <i data-lucide="clock"></i>
+          <span>9:30 AM – 8:30 PM</span>
+        </div>
+        <div class="footer-info-item">
+          <i data-lucide="coffee"></i>
+          <span>Sunday: Closed</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom copyrights -->
+    <div class="container footer-bottom">
+      <div class="copyright">
+        &copy; 2026 Vertex Infratech. All rights reserved.
+      </div>
+      <div class="social-links">
+        <a href="#" class="social-icon" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+        <a href="#" class="social-icon" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+        <a href="#" class="social-icon" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       EXTERNAL CDN SCRIPTS
+       ========================================================================== -->
+  <!-- Lucide Icons (lightweight icon rendering) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Three.js (r128 stable build) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- GSAP Core and ScrollTrigger plugin -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Leaflet Map JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <!-- Local Script Controller -->
+  <script src="main.js"></script>
+
+</body>
+</html>

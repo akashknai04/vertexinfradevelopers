@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 60" width="100%" height="100%">
+  <defs>
+    <!-- Left slate leg gradients -->
+    <linearGradient id="full-slate-left-front" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3A4454" />
+      <stop offset="100%" stop-color="#1E2530" />
+    </linearGradient>
+    <linearGradient id="full-slate-left-shadow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E2530" />
+      <stop offset="100%" stop-color="#0F1318" />
+    </linearGradient>
+
+    <!-- Orange wedge gradients -->
+    <linearGradient id="full-orange-mid-front" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF8A3D" />
+      <stop offset="100%" stop-color="#F2641F" />
+    </linearGradient>
+    <linearGradient id="full-orange-mid-shadow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2641F" />
+      <stop offset="100%" stop-color="#BE430B" />
+    </linearGradient>
+
+    <!-- Right slate leg gradients -->
+    <linearGradient id="full-slate-right-front" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4E5A6C" />
+      <stop offset="100%" stop-color="#2B3340" />
+    </linearGradient>
+    <linearGradient id="full-slate-right-shadow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2B3340" />
+      <stop offset="100%" stop-color="#151A21" />
+    </linearGradient>
+  </defs>
+
+  <!-- ================= LOGO SYMBOL (Scaled & Positioned at x=5, y=0) ================= -->
+  <g transform="translate(5, 0) scale(0.65)">
+    <!-- Left Slate Wing Shadow/Bevel Face -->
+    <polygon points="27,18 35,18 47,78 39,78" fill="url(#full-slate-left-shadow)" />
+    <!-- Left Slate Wing Front Face -->
+    <polygon points="12,18 27,18 39,78 24,78" fill="url(#full-slate-left-front)" />
+
+    <!-- Orange Middle Wedge Shadow/Bevel Face -->
+    <polygon points="45,18 49,18 46.5,48 42.5,48" fill="url(#full-orange-mid-shadow)" />
+    <!-- Orange Middle Wedge Front Face -->
+    <polygon points="35,18 45,18 42.5,48 32.5,48" fill="url(#full-orange-mid-front)" />
+
+    <!-- Right Slate Wing Shadow/Bevel Face -->
+    <polygon points="56,18 64,18 44,78 36,78" fill="url(#full-slate-right-shadow)" />
+    <!-- Right Slate Wing Front Face -->
+    <polygon points="64,18 78,18 58,78 44,78" fill="url(#full-slate-right-front)" />
+
+    <!-- White Building Silhouettes on the Bottom Left -->
+    <rect x="18" y="52" width="4.5" height="26" fill="#FFFFFF" />
+    <rect x="20" y="54" width="0.8" height="24" fill="#1E2530" />
+    
+    <polygon points="22.5,44 26.5,47.5 26.5,78 22.5,78" fill="#E2E8F0" />
+    <line x1="24.5" y1="48" x2="24.5" y2="78" stroke="#1E2530" stroke-width="0.8" />
+    
+    <rect x="26.5" y="58" width="4" height="20" fill="#CBD5E1" />
+    <rect x="28" y="60" width="1" height="18" fill="#1E2530" />
+  </g>
+
+  <!-- ================= TYPOGRAPHY & WORDMARK ================= -->
+  <!-- "VERTEX" Wordmark -->
+  <text x="65" y="27" font-family="'Space Grotesk', 'Sora', 'Segoe UI', sans-serif" font-size="24" font-weight="800" fill="#FFFFFF" letter-spacing="1.5">VERTEX</text>
+  
+  <!-- "INFRATECH" with Divider Lines -->
+  <!-- Left Divider Line -->
+  <line x1="65" y1="36" x2="110" y2="36" stroke="#F2641F" stroke-width="1.2" />
+  <!-- "INFRATECH" Text -->
+  <text x="115" y="40" font-family="'Space Grotesk', 'Sora', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#F2641F" letter-spacing="4.5">INFRATECH</text>
+  <!-- Right Divider Line -->
+  <line x1="211" y1="36" x2="256" y2="36" stroke="#F2641F" stroke-width="1.2" />
+
+  <!-- Tagline below -->
+  <text x="65" y="52" font-family="'Inter', 'Segoe UI', sans-serif" font-size="6.5" font-weight="600" fill="#8A93A3" letter-spacing="1.5">BUILT ON TRUST. ENGINEERED FOR EXCELLENCE.</text>
+</svg>
